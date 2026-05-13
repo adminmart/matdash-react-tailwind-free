@@ -1,4 +1,7 @@
-import { Button, Checkbox, Label, TextInput } from "flowbite-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router";
 
 
@@ -15,43 +18,43 @@ const AuthLogin = () => {
       <form onSubmit={handleSubmit} >
         <div className="mb-4">
           <div className="mb-2 block">
-            <Label htmlFor="Username" value="Username" />
+            <Label htmlFor="Username">Username</Label>
           </div>
-          <TextInput
+          <Input
             id="Username"
             type="text"
-            sizing="md"
             required
             className="form-control form-rounded-xl"
+            placeholder="Enter your username"
           />
         </div>
         <div className="mb-4">
           <div className="mb-2 block">
-            <Label htmlFor="userpwd" value="Password" />
+            <Label htmlFor="userpwd">Password</Label>
           </div>
-          <TextInput
+          <Input
             id="userpwd"
             type="password"
-            sizing="md"
             required
             className="form-control form-rounded-xl"
+            placeholder="Enter your password"
           />
         </div>
         <div className="flex justify-between my-5">
           <div className="flex items-center gap-2">
-            <Checkbox id="accept" className="checkbox" />
+            <Checkbox id="accept" />
             <Label
               htmlFor="accept"
-              className="opacity-90 font-normal cursor-pointer"
+              className="opacity-90 font-normal cursor-pointer text-sm"
             >
-              Remeber this Device
+              Remember this Device
             </Label>
           </div>
           <Link to={"/"} className="text-primary text-sm font-medium">
             Forgot Password ?
           </Link>
         </div>
-        <Button type="submit" color={"primary"}  className="w-full bg-primary text-white rounded-xl">
+        <Button type="submit" className="w-full bg-primary text-white rounded-xl h-10">
           Sign in
         </Button>
       </form>
@@ -60,3 +63,4 @@ const AuthLogin = () => {
 };
 
 export default AuthLogin;
+

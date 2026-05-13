@@ -1,5 +1,4 @@
-
-import { Card } from "flowbite-react";
+import { Card } from "@/components/ui/card";
 import React from "react";
 
 interface TitleCardProps {
@@ -19,7 +18,7 @@ const TitleCard: React.FC<TitleCardProps> = ({
 
   return (
     <Card
-      className={`card dark:shadow-dark-md shadow-md p-0 ${className} `}
+      className={`card dark:shadow-dark-md shadow-md p-0 border-none bg-white dark:bg-darkgray ${className} `}
       style={{
         borderRadius: `12px`,
       }}

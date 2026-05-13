@@ -1,5 +1,5 @@
-
-import { Card, Button } from "flowbite-react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@iconify/react";
 import React from "react";
 
@@ -21,7 +21,7 @@ const TitleIconCard: React.FC<TitleCardProps> = ({
 
   return (
     <Card
-      className={`card dark:shadow-dark-md shadow-md p-0 ${className}`}
+      className={`card dark:shadow-dark-md shadow-md p-0 border-none bg-white dark:bg-darkgray ${className}`}
       style={{
         borderRadius: `12px`,
       }}
@@ -30,9 +30,9 @@ const TitleIconCard: React.FC<TitleCardProps> = ({
         <h5 className="text-xl font-semibold">{title}</h5>
 
         <Button
-          className="flex items-center"
+          className="flex items-center rounded-md"
           size="sm"
-          color="primary"
+          variant="default"
           onClick={onDownload}
         >
           <Icon

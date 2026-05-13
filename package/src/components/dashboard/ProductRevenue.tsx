@@ -1,6 +1,12 @@
-
-import { Badge } from "flowbite-react";
-import { Table } from "flowbite-react";
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 import product1 from "/src/assets/images/products/dash-prd-1.jpg";
 import product2 from "/src/assets/images/products/dash-prd-2.jpg";
@@ -52,23 +58,25 @@ const ProductRevenue = () => {
 
   return (
     <>
-      <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray pt-6 px-0 relative w-full break-words">
+      <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray pt-6 px-0 relative w-full wrap-break-word">
         <div className="px-6">
           <h5 className="card-title mb-6">Revenue by Product</h5>
         </div>
         <SimpleBar className="max-h-[450px]">
           <div className="overflow-x-auto">
-            <Table hoverable>
-              <Table.Head>
-                <Table.HeadCell className="p-6">Assigned</Table.HeadCell>
-                <Table.HeadCell>Progress</Table.HeadCell>
-                <Table.HeadCell>Priority</Table.HeadCell>
-                <Table.HeadCell>Budget</Table.HeadCell>
-              </Table.Head>
-              <Table.Body className="divide-y divide-border dark:divide-darkborder ">
+            <Table>
+              <TableHeader className="border-b">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="ps-6 font-semibold py-4 text-dark dark:text-white capitalize">Assigned</TableHead>
+                  <TableHead className="font-semibold py-4 text-dark dark:text-white capitalize">Progress</TableHead>
+                  <TableHead className="font-semibold py-4 text-dark dark:text-white capitalize">Priority</TableHead>
+                  <TableHead className="font-semibold py-4 text-dark dark:text-white capitalize">Budget</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {ProductTableData.map((item, index) => (
-                  <Table.Row key={index}>
-                    <Table.Cell className="whitespace-nowrap ps-6">
+                  <TableRow key={index} className="hover:bg-hover border-b! border-border!">
+                    <TableCell className="whitespace-nowrap p-4 ps-6">
                       <div className="flex gap-3 items-center">
                         <img
                           src={item.img}
@@ -80,23 +88,23 @@ const ProductRevenue = () => {
                           <p className="text-xs ">{item.seller}</p>
                         </div>
                       </div>
-                    </Table.Cell>
-                    <Table.Cell>
+                    </TableCell>
+                    <TableCell>
                       <div className="me-5">
                         <p className="text-base">{item.process}</p>
                       </div>
-                    </Table.Cell>
-                    <Table.Cell>
-                      <Badge className={`${item.statusbg} ${item.statuscolor}`}>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className={`${item.statusbg} ${item.statuscolor} border-none rounded-sm px-2.5 py-1 text-xs font-medium`}>
                         {item.statustext}
                       </Badge>
-                    </Table.Cell>
-                    <Table.Cell>
-                      <h4>$3.5k</h4>
-                    </Table.Cell>
-                  </Table.Row>
+                    </TableCell>
+                    <TableCell>
+                      <h4 className="text-dark dark:text-white">$3.5k</h4>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </Table.Body>
+              </TableBody>
             </Table>
           </div>
         </SimpleBar>

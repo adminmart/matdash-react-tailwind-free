@@ -1,16 +1,26 @@
-
-import { Badge, Dropdown, Progress } from "flowbite-react";
+import { Badge } from "@/components/ui/badge";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Progress, ProgressTrack, ProgressIndicator } from "@/components/ui/progress";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { HiOutlineDotsVertical } from "react-icons/hi";
 import { Icon } from "@iconify/react";
-import { Table } from "flowbite-react";
 
 import product1 from "/src/assets/images/products/dash-prd-1.jpg";
 import product2 from "/src/assets/images/products/dash-prd-2.jpg";
 import product3 from "/src/assets/images/products/dash-prd-3.jpg";
 import product4 from "/src/assets/images/products/dash-prd-4.jpg";
-
-
-
 
 const ProductTable = () => {
   const ProductTableData = [
@@ -74,22 +84,23 @@ const ProductTable = () => {
 
   return (
     <>
-      <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray p-6  relative w-full break-words">
+      <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray p-6  relative w-full wrap-break-word">
         <h5 className="card-title">Table</h5>
         <div className="mt-3">
-         
             <div className="overflow-x-auto">
-              <Table hoverable>
-                <Table.Head>
-                  <Table.HeadCell className="p-6">Products</Table.HeadCell>
-                  <Table.HeadCell>Payment</Table.HeadCell>
-                  <Table.HeadCell>Status</Table.HeadCell>
-                  <Table.HeadCell></Table.HeadCell>
-                </Table.Head>
-                <Table.Body className="divide-y divide-border dark:divide-darkborder ">
+              <Table>
+                <TableHeader className="border-b border-ld">
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="ps-6 font-semibold py-4 text-dark dark:text-white capitalize">Products</TableHead>
+                    <TableHead className="font-semibold py-4 text-dark dark:text-white capitalize">Payment</TableHead>
+                    <TableHead className="font-semibold py-4 text-dark dark:text-white capitalize">Status</TableHead>
+                    <TableHead className="font-semibold py-4 text-dark dark:text-white capitalize"></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {ProductTableData.map((item, index) => (
-                    <Table.Row key={index}>
-                      <Table.Cell className="whitespace-nowrap ps-6">
+                    <TableRow key={index} className="border-none hover:bg-hover">
+                      <TableCell className="whitespace-nowrap ps-6">
                         <div className="flex gap-3 items-center">
                           <img
                             src={item.img}
@@ -100,9 +111,9 @@ const ProductTable = () => {
                             <h6 className="text-sm">{item.name}</h6>
                           </div>
                         </div>
-                      </Table.Cell>
-                      <Table.Cell>
-                        <h5 className="text-base text-wrap">
+                      </TableCell>
+                      <TableCell>
+                        <h5 className="text-base text-wrap text-dark dark:text-white">
                           {item.payment}
                           <span className="text-dark opacity-70">
                             <span className="mx-1">/</span>499
@@ -112,47 +123,45 @@ const ProductTable = () => {
                           {item.paymentstatus}
                         </div>
                         <div className="me-5">
-                          <Progress
-                            progress={item.process}
-                            color={`${item.processcolor}`}
-                            className={`${item.processcolor}`}
-                            size={"sm"}
-                          />
+                          <Progress value={item.process}>
+                            <ProgressTrack className="h-1 bg-gray-200 dark:bg-gray-700">
+                              <ProgressIndicator className={`${item.processcolor}`} />
+                            </ProgressTrack>
+                          </Progress>
                         </div>
-                      </Table.Cell>
-                      <Table.Cell>
+                      </TableCell>
+                      <TableCell>
                         <Badge
-                          color={`light${item.statuscolor}`}
-                          className={`text-${item.statuscolor}`}
+                          variant="secondary"
+                          className={`bg-light${item.statuscolor} text-${item.statuscolor} border-none rounded-sm px-2.5 py-1 text-xs font-medium`}
                         >
                           {item.statustext}
                         </Badge>
-                      </Table.Cell>
-                      <Table.Cell>
-                        <Dropdown
-                          label=""
-                          dismissOnClick={false}
-                          renderTrigger={() => (
-                            <span className="h-9 w-9 flex justify-center items-center rounded-full hover:bg-lightprimary hover:text-primary cursor-pointer">
+                      </TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger render={
+                            <span className="h-9 w-9 flex justify-center items-center rounded-full hover:bg-lightprimary hover:text-primary cursor-pointer" />
+                          }>
                               <HiOutlineDotsVertical size={22} />
-                            </span>
-                          )}
-                        >
-                          {tableActionData.map((items, index) => (
-                            <Dropdown.Item key={index} className="flex gap-3">
-                              {" "}
-                              <Icon icon={`${items.icon}`} height={18} />
-                              <span>{items.listtitle}</span>
-                            </Dropdown.Item>
-                          ))}
-                        </Dropdown>
-                      </Table.Cell>
-                    </Table.Row>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-32">
+                            {tableActionData.map((items, index) => (
+                              <DropdownMenuItem key={index} render={
+                                <div className="flex gap-3 cursor-pointer" />
+                              }>
+                                <Icon icon={`${items.icon}`} height={18} />
+                                <span>{items.listtitle}</span>
+                              </DropdownMenuItem>
+                            ))}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </Table.Body>
+                </TableBody>
               </Table>
             </div>
-         
         </div>
       </div>
     </>

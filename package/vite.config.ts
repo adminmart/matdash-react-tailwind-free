@@ -9,6 +9,7 @@ export default defineConfig({
     resolve: {
         alias: {
             src: resolve(__dirname, 'src'),
+            "@": resolve(__dirname, 'src'),
         },
     },
     esbuild: {
@@ -17,7 +18,7 @@ export default defineConfig({
         exclude: [],
     },
     optimizeDeps: {
-        esbuildOptions: {
+        rolldownOptions: {
             plugins: [
                 {
                     name: 'load-js-files-as-tsx',

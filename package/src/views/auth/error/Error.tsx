@@ -1,7 +1,8 @@
 
 import { Link } from "react-router";
 import ErrorImg from "/src/assets/images/backgrounds/errorimg.svg";
-import { Button } from "flowbite-react";
+import { Button } from "@/components/ui/button";
+
 const Error = () => {
   return (
     <>
@@ -13,10 +14,9 @@ const Error = () => {
             This page you are looking for could not be found.
           </h6>
           <Button
-            color={"primary"}
-            as={Link}
-            to="/"
-            className="w-fit mt-6 mx-auto"
+            render={<Link to="/" />}
+            nativeButton={false}
+            className="w-fit mt-6 mx-auto bg-primary text-white hover:bg-primary-emphasis"
           >
             Go Back to Home
           </Button>
@@ -27,3 +27,4 @@ const Error = () => {
 };
 
 export default Error;
+

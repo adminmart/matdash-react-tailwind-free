@@ -1,6 +1,11 @@
-
-import React, { useState } from "react";
-import { Select } from "flowbite-react";
+import { useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ApexOptions } from "apexcharts";
 import Chart from "react-apexcharts"
 
@@ -134,25 +139,23 @@ const RevenueForecast = () => {
 
   const barChartData = getChartData(selectedPeriod);
 
-  const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedPeriod(event.target.value);
-  };
-
   return (
-    <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray p-6 relative w-full break-words">
+    <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray p-6 relative w-full wrap-break-word">
       <div className="flex justify-between items-center">
         <h5 className="card-title">Revenue Forecast</h5>
         <Select
-          id="periods"
-          className="select-md"
           value={selectedPeriod}
-          onChange={handleSelectChange}
-          required
+          onValueChange={(value: string | null) => setSelectedPeriod(value ?? "This Week")}
         >
-          <option value="This Week">This Week</option>
-          <option value="April 2025">April 2025</option>
-          <option value="May 2025">May 2025</option>
-          <option value="June 2025">June 2025</option>
+          <SelectTrigger className="bg-transparent dark:bg-darkgray text-sm focus:ring-0 rounded-md">
+            <SelectValue placeholder="Select period" />
+          </SelectTrigger>
+          <SelectContent className={"rounded-md"}>
+            <SelectItem value="This Week">This Week</SelectItem>
+            <SelectItem value="April 2025">April 2025</SelectItem>
+            <SelectItem value="May 2025">May 2025</SelectItem>
+            <SelectItem value="June 2025">June 2025</SelectItem>
+          </SelectContent>
         </Select>
       </div>
 

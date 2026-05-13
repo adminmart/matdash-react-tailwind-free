@@ -1,7 +1,6 @@
-
 import Chart from "react-apexcharts";
 import { Icon } from "@iconify/react";
-import { Badge } from "flowbite-react";
+import { Badge } from "@/components/ui/badge";
 
 const TotalIncome = () => {
 
@@ -54,7 +53,7 @@ const TotalIncome = () => {
   };
   return (
     <>
-      <div className="bg-white rounded-xl shadow-md p-8">
+      <div className="bg-white rounded-xl overflow-hidden shadow-md p-8">
         <div className="flex items-center gap-4 mb-8">
           <div className="bg-lighterror text-error p-3 rounded-md">
             <Icon icon="solar:box-linear" height={24} />
@@ -64,7 +63,7 @@ const TotalIncome = () => {
         <div className="flex">
           <div className="flex-1">
             <p className="text-xl text-dark font-medium mb-2">$680</p>
-            <Badge className={`bg-lightsuccess text-success`}>
+            <Badge className={`bg-lightsuccess text-success border-none rounded-sm px-2.5 py-1 text-xs font-medium`}>
               +18%
             </Badge>
             <p className="text-success text-xs"></p>
@@ -75,7 +74,7 @@ const TotalIncome = () => {
               series={ChartData.series}
               type="area"
               height="60px"
-              width="100%"
+              width="162px"
             />
           </div>
         </div>

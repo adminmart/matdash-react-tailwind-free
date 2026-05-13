@@ -44,10 +44,10 @@ const customTheme = {
         error: "border bg-transparent text-error",
         white: "border bg-transparent text-white",
         dark: "border bg-transparent text-dark",
-        default: "border-1",
+        default: "border",
       },
       off: "",
-      on: "transition-all duration-75 ease-in group-enabled:group-hover:bg-opacity-0 group-enabled:group-hover:text-inherit",
+      on: "transition-all duration-75 ease-in group-enabled:group-hover:bg-opacity-0 group-hover:group-enabled:text-inherit",
     },
     pill: {
       off: "rounded-md",
@@ -65,7 +65,7 @@ const customTheme = {
 
   card: {
     root: {
-      base: "flex rounded-tw  shadow-md dark:shadow-none bg-white dark:bg-darkgray p-[30px] relative w-full break-words",
+      base: "flex rounded-tw  shadow-md dark:shadow-none bg-white dark:bg-darkgray p-30 relative w-full wrap-break-word",
       children: "flex h-full flex-col justify-center gap-2 p-0",
     },
   },
@@ -108,7 +108,7 @@ const customTheme = {
     header: {
       inner: {
         closeButton:
-          "absolute end-2.5 top-3 flex h-8 w-8 items-center justify-center rounded-lg bg-lightgray dark:bg-darkmuted text-primary",
+          "absolute inset-e-2.5 top-3 flex h-8 w-8 items-center justify-center rounded-lg bg-lightgray dark:bg-darkmuted text-primary",
         closeIcon: "h-4 w-4",
         titleText:
           "mb-4 inline-flex items-center text-base font-semibold text-bodytext",
@@ -150,7 +150,7 @@ const customTheme = {
 
   dropdown: {
     arrowIcon: "ml-2 h-4 w-4",
-    content: "focus:outline-none",
+    content: "focus:outline-hidden",
     floating: {
       animation: "transition-opacity",
       arrow: {
@@ -162,18 +162,18 @@ const customTheme = {
         },
         placement: "-4px",
       },
-      base: "z-10 w-fit  items-center focus:outline-none  shadow-md dark:shadow-dark-md text-start rounded-sm overflow-hidden",
-      content: "py-2 text-sm text-bodytext focus:outline-none",
+      base: "z-10 w-fit  items-center focus:outline-hidden  shadow-md dark:shadow-dark-md text-start rounded-sm overflow-hidden",
+      content: "py-2 text-sm text-bodytext focus:outline-hidden",
       header: "block px-4 py-2 text-ld",
       item: {
-        container: "focus:outline-none",
-        base: "flex w-full cursor-pointer items-center justify-start px-4  py-2 text-sm text-ld hover:text-primary bg-hover focus:outline-none ",
+        container: "focus:outline-hidden",
+        base: "flex w-full cursor-pointer items-center justify-start px-4  py-2 text-sm text-ld hover:text-primary bg-hover focus:outline-hidden ",
         icon: "mr-2 h-4 w-4",
       },
       style: {
         dark: "bg-dark text-white dark:bg-dark",
         light: "border-none bg-white",
-        auto: "border-none bg-white text-ld dark:border-none dark:bg-dark dark:text-white focus:outline-none",
+        auto: "border-none bg-white text-ld dark:border-none dark:bg-dark dark:text-white focus:outline-hidden",
       },
       target: "w-fit",
     },
@@ -203,7 +203,7 @@ const customTheme = {
       base: "group/row bg-transparent ",
       hovered: "bg-hover dark:bg-transparent",
       striped:
-        "odd:bg-transparent  even:bg-gray-50 odd:dark:bg-dark even:dark:bg-gray-700",
+        "odd:bg-transparent  even:bg-gray-50 dark:odd:bg-dark dark:even:bg-gray-700",
     },
   },
 
@@ -283,7 +283,7 @@ const customTheme = {
         "bg-lightsecondary dark:bg-lightsecondary text-secondary border-secondary",
       lighterror: "bg-lighterror dark:bg-lighterror text-error border-error",
     },
-    icon: "mr-3 inline h-5 w-5 flex-shrink-0",
+    icon: "mr-3 inline h-5 w-5 shrink-0",
     rounded: "rounded-lg",
     wrapper: "flex items-center",
   },
@@ -320,7 +320,7 @@ const customTheme = {
     text: {
       base: "inline-flex relative w-full items-center justify-center",
       hrLine: "my-3 h-px w-full border-0 bg-border dark:bg-darkborder",
-      text: "absolute left-1/2 -translate-x-1/2 bg-white px-3 md:text-[15px] text-[13px] font-normal text-bodytext dark:bg-darkgray dark:text-white",
+      text: "absolute left-1/2 -translate-x-1/2 bg-white px-3 md:text-15 text-13 font-normal text-bodytext dark:bg-darkgray dark:text-white",
     },
   },
 
@@ -329,17 +329,17 @@ const customTheme = {
       inner: "bg-white dark:bg-transparent rounded-none",
     },
     item: {
-      base: "flex items-center justify-center rounded-lg px-4 py-3 mb-1 gap-3 text-[15px] leading-[normal] font-normal text-link  hover:text-primary dark:text-white  dark:hover:text-primary",
+      base: "flex items-center justify-center rounded-lg px-4 py-3 mb-1 gap-3 text-15 leading-[normal] font-normal text-link  hover:text-primary dark:text-white  dark:hover:text-primary",
       content: {
         base: "flex-1 whitespace-nowrap px-0",
       },
       active:
-        "bg-lightprimary !text-primary dark:bg-lightprimary !dark:text-primary ",
+        "bg-lightprimary text-primary! dark:bg-lightprimary !dark:text-primary ",
     },
 
     collapse: {
       button:
-        "group flex gap-3 items-center  rounded-lg px-4 py-3 mb-1 text-[15px] leading-[normal] font-normal text-link  hover:text-primary dark:text-white w-full dark:hover:text-primary",
+        "group flex gap-3 items-center  rounded-lg px-4 py-3 mb-1 text-15 leading-[normal] font-normal text-link  hover:text-primary dark:text-white w-full dark:hover:text-primary",
       icon: {
         base: "h-6 w-6 text-link text-base",
       },
@@ -358,11 +358,11 @@ const customTheme = {
       base: "list-none rounded-lg border border-gray-200 bg-white text-left text-sm font-medium text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white",
     },
     item: {
-      base: "[&>*]:first:rounded-t-lg [&>*]:last:rounded-b-lg [&>*]:last:border-b-0",
+      base: "first:*:rounded-t-lg last:*:rounded-b-lg last:*:border-b-0",
       link: {
         base: "flex w-full items-center border-b border-gray-200 px-4 py-2 dark:border-gray-600",
         active: {
-          off: "hover:bg-lightprimary  focus:outline-none focus:ring-2 focus:ring-cyan-700 dark:border-gray-600 dark:hover:text-white dark:focus:text-white dark:focus:ring-gray-500",
+          off: "hover:bg-lightprimary  focus:outline-hidden focus:ring-2 focus:ring-cyan-700 dark:border-gray-600 dark:hover:text-white dark:focus:text-white dark:focus:ring-gray-500",
           on: "bg-cyan-700 text-white dark:bg-gray-800",
         },
         disabled: {

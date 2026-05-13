@@ -1,11 +1,9 @@
-
-
 import user2 from "/src/assets/images/profile/user-2.jpg";
 import user3 from "/src/assets/images/profile/user-3.jpg";
 import img1 from "/src/assets/images/blog/blog-img1.jpg";
 import img2 from "/src/assets/images/blog/blog-img2.jpg";
 import img3 from "/src/assets/images/blog/blog-img3.jpg";
-import { Badge } from "flowbite-react";
+import { Badge } from "@/components/ui/badge";
 import { TbPoint }   from "react-icons/tb";
 import { Icon } from "@iconify/react";
 import { Link } from "react-router";
@@ -58,12 +56,12 @@ const BlogCards = () => {
         {BlogCardsData.map((item, i) => (
           <div className="lg:col-span-4 col-span-12" key={i}>
             <Link to={item.url} className="group">
-            <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray p-0 relative w-full break-words overflow-hidden">
+            <div className="rounded-xl dark:shadow-dark-md shadow-md bg-white dark:bg-darkgray p-0 relative w-full wrap-break-word overflow-hidden">
                 <div className="relative">
                   <img src={item.coveravatar} alt="matdash" />
                   <Badge
-                    color={"muted"}
-                    className="absolute bottom-5 end-5 font-semibold rounded-sm bg-muted"
+                    variant="secondary"
+                    className="absolute bottom-5 inset-e-5 font-semibold rounded-sm bg-muted text-dark dark:text-white dark:bg-darkmuted border-none"
                   >
                     {item.read}
                   </Badge>
@@ -75,7 +73,7 @@ const BlogCards = () => {
                     className="h-10 w-10 rounded-full -mt-7 relative z-1"
                     alt="user"
                   />
-                  <Badge color={"muted"} className="mt-6">
+                  <Badge variant="secondary" className="mt-6 bg-muted text-dark dark:text-white dark:bg-darkmuted border-none">
                     {item.category}
                   </Badge>
                   <h5 className="text-lg my-6 group-hover:text-primary line-clamp-2">{item.title}</h5>

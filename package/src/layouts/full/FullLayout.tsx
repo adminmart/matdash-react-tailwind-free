@@ -27,7 +27,7 @@ const FullLayout: FC = () => {
                 className={`w-full`}
               >
                 <ScrollToTop>
-                  <div className="container py-30">
+                  <div className="container mx-auto py-30">
                     <Outlet />
                   </div>
                 </ScrollToTop>

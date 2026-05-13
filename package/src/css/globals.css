@@ -1,26 +1,378 @@
-
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @import './layouts/container.css';
 @import './layouts/sidebar.css';
 @import './layouts/header.css';
-@import './theme/default-colors.css';
 @import './override/reboot.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Consolidated Brand Colors */
+  --brand-primary: #635BFF;
+  --brand-secondary: #16CDC7;
+  --brand-primary-emphasis: #5249fe;
+  --brand-secondary-emphasis: #1cc3bd;
+  --brand-lightprimary: #635BFF40;
+  --brand-lightsecondary: #16CDC740;
+  --brand-info: #46CAEB;
+  --brand-success: #36c96c;
+  --brand-warning: #f8c20a;
+  --brand-error: #FF6692;
+  --brand-lightsuccess: #2EA95C40;
+  --brand-lighterror: #FF669260;
+  --brand-lightinfo: #46caeb40;
+  --brand-lightwarning: #F8C20A40;
+  --brand-white: #fff;
+  --brand-dark: #1F2A3D;
+  --brand-border: #e0e6eb;
+  --brand-bordergray: #f3f3f4;
+  --brand-darkborder: #333F55;
+  --brand-link: #2a3547;
+  --brand-muted: #EFF4FA;
+  --brand-darkmuted: #2A3851;
+  --brand-darklink: #29343d;
+  --brand-lightgray: #F4F7FB;
+  --brand-lighthover: #f6f7f9;
+  --brand-darkgray: #1A2537;
+  --brand-sky: #0A2540;
+  --brand-error-emphasis: #d9577c;
+  --brand-warning-emphasis: #d3a509;
+  --brand-success-emphasis: #2ea95c;
+  --brand-info-emphasis: #3cacc8;
+  --brand-surface-ld: #ffffff;
+  --brand-bodytext: #98A4AE;
+
+  /* Shadcn Core Variables */
+  --background: var(--brand-white);
+  --foreground: var(--brand-dark);
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-dark);
+  --popover: var(--brand-white);
+  --popover-foreground: var(--brand-dark);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-white);
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-white);
+  --muted: var(--brand-lightgray);
+  --muted-foreground: var(--brand-bodytext);
+  --accent: var(--brand-lightprimary);
+  --accent-foreground: var(--brand-primary);
+  --destructive: var(--brand-error);
+  --destructive-foreground: var(--brand-white);
+  --border: var(--brand-border);
+  --input: var(--brand-bordergray);
+  --ring: var(--brand-primary);
+  --radius: 0.5rem;
+
+  /* Charts & Sidebar */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: var(--brand-white);
+  --sidebar-foreground: var(--brand-dark);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: var(--brand-white);
+  --sidebar-accent: var(--brand-lightprimary);
+  --sidebar-accent-foreground: var(--brand-primary);
+  --sidebar-border: var(--brand-border);
+  --sidebar-ring: var(--brand-primary);
+}
 
 
 
-@layer components {
-  .container {
-    @apply max-w-[1200px] px-30;
+.dark {
+  --background: var(--brand-darkgray);
+  --foreground: var(--brand-white);
+  --card: var(--brand-darkgray);
+  --card-foreground: var(--brand-white);
+  --popover: var(--brand-darkgray);
+  --popover-foreground: var(--brand-white);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-white);
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-white);
+  --muted: var(--brand-darkmuted);
+  --muted-foreground: var(--brand-bodytext);
+  --accent: var(--brand-darkmuted);
+  --accent-foreground: var(--brand-white);
+  --destructive: var(--brand-error);
+  --destructive-foreground: var(--brand-white);
+  --border: var(--brand-darkborder);
+  --input: var(--brand-darkborder);
+  --ring: var(--brand-primary);
+
+  /* Charts & Sidebar */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: var(--brand-darkgray);
+  --sidebar-foreground: var(--brand-white);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: var(--brand-white);
+  --sidebar-accent: var(--brand-darkmuted);
+  --sidebar-accent-foreground: var(--brand-white);
+  --sidebar-border: var(--brand-darkborder);
+  --sidebar-ring: var(--brand-primary);
+}
+
+
+@theme {
+  --font-*: initial;
+  --font-sans: Manrope, system-ui, serif;
+
+  --shadow-md: 0px 2px 4px -1px rgba(175, 182, 201, 0.2);
+  --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  --shadow-dark-md:
+    rgba(145, 158, 171, 0.3) 0px 0px 2px 0px,
+    rgba(145, 158, 171, 0.02) 0px 12px 24px -4px;
+  --shadow-sm: 0 6px 24.2px -10px rgba(41, 52, 61, 0.22);
+  --shadow-btn-shadow: box-shadow: rgba(0, 0, 0, 0.05) 0 9px 17.5px;
+  --shadow-tw: rgba(175, 182, 201, 0.2) 0px 2px 4px -1px;
+  --shadow-btnshdw: 0 17px 20px -8px rgba(77, 91, 236, 0.231372549);
+  --shadow-elevation1: 0px 12px 30px -2px rgba(58, 75, 116, 0.14);
+  --shadow-elevation2: 0px 24px 24px -12px rgba(0, 0, 0, 0.05);
+  --shadow-elevation3: 0px 24px 24px -12px rgba(99, 91, 255, 0.15);
+  --shadow-elevation4: 0px 12px 12px -6px rgba(0, 0, 0, 0.15);
+
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 24px;
+  --radius-tw: 12px;
+  --radius-bb: 20px;
+
+  --tracking-tightest: -0.075em;
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 1.5px;
+
+  --gap-30: 30px;
+
+  --padding-30: 30px;
+
+  --margin-30: 30px;
+
+  --text-13: 13px;
+  --text-15: 15px;
+  --text-17: 17px;
+  --text-22: 22px;
+  --text-28: 28px;
+  --text-34: 34px;
+  --text-40: 40px;
+  --text-44: 44px;
+  --text-50: 50px;
+  --text-56: 56px;
+  --text-64: 64px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-info: var(--brand-info);
+  --color-success: var(--brand-success);
+  --color-warning: var(--brand-warning);
+  --color-error: var(--brand-error);
+  --color-lightprimary: var(--brand-lightprimary);
+  --color-lightsecondary: var(--brand-lightsecondary);
+  --color-lightsuccess: var(--brand-lightsuccess);
+  --color-lighterror: var(--brand-lighterror);
+  --color-lightinfo: var(--brand-lightinfo);
+  --color-lightwarning: var(--brand-lightwarning);
+  --color-bordergray: var(--brand-bordergray);
+  --color-lightgray: var(--brand-lightgray);
+  --color-lighthover: var(--brand-lighthover);
+  --color-sky: var(--brand-sky);
+  --color-bodytext: var(--brand-bodytext);
+  --color-dark: var(--brand-dark);
+  --color-link: var(--brand-link);
+  --color-darklink: var(--brand-darklink);
+  --color-darkgray: var(--brand-darkgray);
+  --color-primaryemphasis: var(--brand-primary-emphasis);
+  --color-secondaryemphasis: var(--brand-secondary-emphasis);
+  --color-warningemphasis: var(--brand-warning-emphasis);
+  --color-erroremphasis: var(--brand-error-emphasis);
+  --color-successemphasis: var(--brand-success-emphasis);
+  --color-infoemphasis: var(--brand-info-emphasis);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
 
+@utility container {
+  @apply max-w-[1200px] px-30;
 
-  .landingpage .container {
+  .landingpage & {
     @apply max-w-[1320px];
   }
+}
+
+@utility landingpage {
+  & .container {
+    @apply max-w-[1320px];
+  }
+}
+
+@utility dropdown {
+  @apply shadow-md bg-white dark:bg-dark relative rounded-md dark:shadow-dark-md overflow-hidden;
+}
+
+@utility card-title {
+  @apply text-lg font-semibold text-dark dark:text-white mb-1;
+}
+
+@utility card-subtitle {
+  @apply text-15 text-bodytext;
+}
+
+@utility form-control-chat {
+  & input {
+    @apply rounded-md border-0 bg-transparent dark:bg-transparent w-full text-sm;
+  }
+
+  & input:focus {
+    @apply border-0! bg-transparent dark:bg-transparent w-full text-sm ring-transparent dark:ring-transparent;
+  }
+}
+
+@utility form-control-validation {
+  & input {
+    @apply rounded-md;
+  }
+}
+
+@utility form-rounded-md {
+  & input {
+    @apply rounded-md;
+  }
+}
+
+@utility input-center {
+  & input {
+    @apply text-center;
+  }
+}
+
+@utility elipse {
+  @apply w-[18px] h-[10px];
+}
+
+@utility select-option {
+  & select {
+    @apply bg-muted border-0 text-darklink dark:text-white/80 py-2 ps-4 pe-9 w-auto focus:border-0 focus:ring-0 font-medium;
+  }
+}
+
+@utility text-primary-ld {
+  @apply hover:text-primary dark:hover:text-primary;
+}
+
+@utility btn-circle {
+  @apply h-8 w-8 rounded-full! flex justify-center items-center p-0;
+}
+
+@utility btn-circle-hover {
+  @apply h-9 w-9 flex justify-center items-center rounded-full! hover:bg-lightprimary hover:text-primary cursor-pointer bg-transparent;
+}
+
+@utility text-ld {
+  @apply text-dark dark:text-white;
+}
+
+@utility avatar-full {
+  & img {
+    @apply w-full h-full;
+  }
+}
+
+@utility sorting {
+  & button {
+    @apply bg-transparent text-dark dark:text-white p-0;
+  }
+
+  & button:hover {
+    @apply bg-transparent;
+  }
+
+  & button span {
+    @apply p-0;
+  }
+
+  & ul li {
+    @apply px-4 py-2;
+  }
+
+  & ul li button:hover {
+    @apply hover:text-primary;
+  }
+}
+
+@layer components {
 
   html {
     @apply overflow-x-hidden;
@@ -29,19 +381,6 @@
   body {
     @apply text-sm text-bodytext;
   }
-
-  .dropdown {
-    @apply shadow-md bg-white dark:bg-dark relative rounded-md dark:shadow-dark-md overflow-hidden;
-  }
-
-  .card-title {
-    @apply text-lg font-semibold text-dark dark:text-white mb-1
-  }
-
-  .card-subtitle {
-    @apply text-15 text-bodytext
-  }
-
 
   /*heading text color*/
   h1,
@@ -53,128 +392,7 @@
     @apply text-dark dark:text-white font-semibold;
   }
 
-  .border-ld {
-    @apply border-border dark:border-darkborder;
-  }
-
-  .bg-hover {
-    @apply hover:bg-lighthover hover:dark:bg-darkmuted
-  }
-
-  .form-control input {
-    @apply rounded-md border border-border dark:border-darkborder bg-transparent dark:bg-transparent w-full text-sm;
-  }
-
-  .form-control-chat input {
-    @apply rounded-md border-0 bg-transparent dark:bg-transparent w-full text-sm;
-  }
-
-  .form-control-chat input:focus {
-    @apply !border-0 bg-transparent dark:bg-transparent w-full text-sm ring-transparent dark:ring-transparent;
-  }
-
-  .form-control-rounded input {
-    @apply rounded-full border border-border dark:border-darkborder bg-transparent dark:bg-transparent w-full text-sm;
-  }
-
-  .form-control-rounded input:focus {
-    @apply border-primary dark:border-primary outline-none shadow-none ring-offset-0 ring-transparent;
-  }
-
-  .form-control-textarea {
-    @apply !rounded-md border border-border dark:border-darkborder bg-transparent dark:bg-transparent w-full text-sm p-4;
-  }
-
-  .form-control-textarea:focus {
-    @apply border-primary dark:border-primary outline-none shadow-none ring-offset-0 ring-transparent;
-  }
-
-  .form-control input:focus {
-    @apply border-primary dark:border-primary outline-none shadow-none ring-offset-0 ring-transparent;
-  }
-
-  .form-control-input {
-    @apply rounded-md border border-border dark:border-darkborder bg-transparent dark:bg-transparent w-full text-sm;
-  }
-
-  .form-control-input:focus {
-    @apply border-primary dark:border-primary outline-none shadow-none ring-offset-0 ring-transparent;
-  }
-
-  .form-control-validation input {
-    @apply rounded-md
-  }
-
-  .form-rounded-md input {
-    @apply rounded-md
-  }
-
-  .input-center input {
-    @apply text-center;
-  }
-
-  .elipse {
-    @apply w-[18px] h-[10px]
-  }
-
   input::placeholder {
     @apply text-bodytext
-  }
-
-  .select-option select {
-    @apply bg-muted border-0 text-darklink dark:text-white/80 py-2 ps-4 pe-9 w-auto focus:border-0 focus:ring-0 font-medium;
-  }
-
-  .select-md select {
-    @apply border-ld bg-transparent dark:bg-darkgray w-full text-sm rounded-md focus:border-primary dark:focus:border-primary focus:ring-0;
-  }
-
-  .checkbox {
-    @apply h-[18px] w-[18px] border border-border dark:border-darkborder bg-transparent focus:ring-0 focus:ring-offset-0
-  }
-
-  .text-primary-ld {
-    @apply hover:text-primary dark:hover:text-primary;
-  }
-
-  /* Apps */
-  .left-part {
-    @apply w-80 border-e border-ld p-6;
-  }
-
-  .btn-circle {
-    @apply h-8 w-8 !rounded-full flex justify-center items-center p-0;
-  }
-
-  .btn-circle-hover {
-    @apply h-9 w-9 flex justify-center items-center !rounded-full hover:bg-lightprimary hover:text-primary cursor-pointer bg-transparent
-  }
-
-  .text-ld {
-    @apply text-dark dark:text-white;
-  }
-
-  .avatar-full img {
-    @apply w-full h-full;
-  }
-
-  .sorting button {
-    @apply bg-transparent text-dark dark:text-white p-0
-  }
-
-  .sorting button:hover {
-    @apply bg-transparent
-  }
-
-  .sorting button span {
-    @apply p-0
-  }
-
-  .sorting ul li {
-    @apply px-4 py-2
-  }
-
-  .sorting ul li button:hover {
-    @apply hover:text-primary
   }
 }
